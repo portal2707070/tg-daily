@@ -7,13 +7,16 @@ from telethon.sessions import StringSession
 api_id = int(os.environ["API_ID"])
 api_hash = os.environ["API_HASH"]
 session_str = os.environ["SESSION_STRING"]
-target = os.environ["TARGET_CHAT"]
 
-if target.lstrip("-").isdigit():
-    target = int(target)
+target_misha = os.environ["TARGET_CHAT"]
+if target_misha.lstrip("-").isdigit():
+    target_misha = int(target_misha)
 
-messages = [
-    # В стиле «Здравствуйте, Михаил»
+target_2 = os.environ["TARGET_CHAT_2"]
+if target_2.lstrip("-").isdigit():
+    target_2 = int(target_2)
+
+messages_misha = [
     "Здравствуйте, Михаил! Как ваши дела? Как настроение?",
     "Снова здравствуйте, Михаил! Как ваши дела и как настроение?",
     "Вновь здравствуйте, Михаил! Как ваши дела? Всё хорошо?",
@@ -36,8 +39,6 @@ messages = [
     "В очередной раз приветствую, Михаил! Как ваши дела? Удачи!",
     "Здравствуйте, Михаил! Как ваши дела? Хорошего настроения!",
     "Повторно приветствую, Михаил! Как ваши дела? Всё хорошо?",
-
-    # Живые повседневные с «Миша / Миш»
     "Миша, привет! Как сам, как настроение?",
     "Привет, Миш, как дела?",
     "Здарова, как сам? Как настроение?",
@@ -63,11 +64,16 @@ messages = [
     "Привет, Миша, всё нормально? Как настроение?"
 ]
 
-text = random.choice(messages)
+now_utc = datetime.now(timezone.utc)
 
-# Случайная задержка от 1 до 840 минут (с 09:01 до 23:00 МСК)
-random_minutes = random.randint(1, 840)
-send_time = datetime.now(timezone.utc) + timedelta(minutes=random_minutes)
+# 1. Отложенное сообщение для Миши (случайное время с 09:01 до 23:00 МСК)
+text_misha = random.choice(messages_misha)
+time_misha = now_utc + timedelta(minutes=random.randint(1, 840))
+
+# 2. Отложенное фото для второго человека (случайное время с 09:01 до 23:00 МСК)
+time_2 = now_utc + timedelta(minutes=random.randint(1, 840))
+caption_2 = ""  # Если нужна подпись к фото, впиши её внутри кавычек
 
 with TelegramClient(StringSession(session_str), api_id, api_hash) as client:
-    client.send_message(target, text, schedule=send_time)
+    client.send_message(target_misha, text_misha, schedule=time_misha)
+    client.send_file(target_2, "pic.jpg", caption=caption_2, schedule=time_2)
