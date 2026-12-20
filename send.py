@@ -75,5 +75,6 @@ time_2 = now_utc + timedelta(minutes=random.randint(1, 840))
 caption_2 = ""  # Если нужна подпись к фото, впиши её внутри кавычек
 
 with TelegramClient(StringSession(session_str), api_id, api_hash) as client:
+    client.get_dialogs()
     client.send_message(target_misha, text_misha, schedule=time_misha)
     client.send_file(target_2, "pic.jpg", caption=caption_2, schedule=time_2)
