@@ -36,6 +36,6 @@ jobs:
       - name: Keep repository active
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@localhost"
           git commit --allow-empty -m "Keep workflow alive"
           git push
