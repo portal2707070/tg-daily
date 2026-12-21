@@ -2,13 +2,13 @@ name: Daily Telegram Message
 
 on:
   schedule:
-    - cron: '0 6 * * *'
-    - cron: '0 0 1 * *'
+    - cron: '17 6 * * *'
+    - cron: '23 0 1 * *'
   workflow_dispatch:
 
 jobs:
   send-message:
-    if: github.event.schedule != '0 0 1 * *'
+    if: github.event.schedule != '23 0 1 * *'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: python send.py
 
   keep-alive:
-    if: github.event.schedule == '0 0 1 * *'
+    if: github.event.schedule == '23 0 1 * *'
     runs-on: ubuntu-latest
     permissions:
       contents: write
